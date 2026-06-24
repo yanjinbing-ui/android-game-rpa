@@ -1,0 +1,516 @@
+/* ========== Reset & Base ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-light: #334155;
+  --text: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border: #475569;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --radius: 12px;
+  --toolbar-height: 52px;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ========== Toolbar ========== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  height: var(--toolbar-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.toolbar-logo {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.toolbar-name {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.toolbar-name:focus {
+  border-bottom-color: var(--primary);
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-light);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.toolbar-btn:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+.toolbar-btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.toolbar-btn.primary:active {
+  background: var(--primary-light);
+}
+
+/* ========== React Flow Container ========== */
+.flow-container {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+.react-flow__background {
+  background: var(--bg) !important;
+}
+
+/* ========== Custom RPA Node ========== */
+.rpa-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  min-width: 140px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 2px solid var(--node-color, var(--border));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  user-select: none;
+  transition: box-shadow 0.15s, transform 0.1s;
+}
+
+.rpa-node.selected {
+  box-shadow: 0 0 0 3px var(--node-color, var(--primary)), 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.rpa-node-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.rpa-node-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========== React Flow Handle ========== */
+.rpa-handle {
+  width: 10px !important;
+  height: 10px !important;
+  border: 2px solid var(--node-color, var(--primary)) !important;
+  background: var(--surface) !important;
+  border-radius: 50% !important;
+}
+
+.rpa-handle:hover {
+  background: var(--primary) !important;
+  transform: scale(1.3);
+}
+
+/* ========== React Flow Controls & MiniMap ========== */
+.react-flow__controls {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.react-flow__controls button {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  fill: var(--text) !important;
+}
+
+.react-flow__controls button:hover {
+  background: var(--surface-light) !important;
+}
+
+.react-flow__minimap {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ========== React Flow Edges ========== */
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--primary-light) !important;
+  stroke-width: 3;
+}
+
+/* ========== Workflow Info ========== */
+.workflow-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.workflow-info .divider {
+  color: var(--border);
+}
+
+/* ========== Node Palette (Modal) ========== */
+.node-palette-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-end;
+  z-index: 100;
+  animation: fadeIn 0.2s;
+}
+
+.node-palette {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  padding: 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease-out;
+}
+
+.palette-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.palette-header h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--surface-light);
+  color: var(--text);
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.close-btn:active {
+  background: var(--border);
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.palette-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  border: 2px solid var(--node-color, var(--border));
+  border-radius: var(--radius);
+  background: var(--surface-light);
+  cursor: pointer;
+  transition: all 0.15s;
+  color: var(--text);
+}
+
+.palette-item:active {
+  transform: scale(0.95);
+  background: var(--border);
+}
+
+.palette-icon {
+  font-size: 28px;
+}
+
+.palette-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.palette-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ========== Config Panel (Modal) ========== */
+.config-panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-end;
+  z-index: 100;
+  animation: fadeIn 0.2s;
+}
+
+.config-panel {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease-out;
+}
+
+.config-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px 20px 0 0;
+  color: #fff;
+}
+
+.config-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.config-title-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.config-title-input {
+  display: block;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
+}
+
+.config-title-input:focus {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.config-type {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 2px;
+  display: block;
+}
+
+.config-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.config-row {
+  display: flex;
+  gap: 10px;
+}
+
+.config-row .config-field {
+  flex: 1;
+}
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.config-field label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.config-field input[type="text"],
+.config-field input[type="number"],
+.config-field select,
+.config-field textarea {
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+
+.config-field input:focus,
+.config-field select:focus,
+.config-field textarea:focus {
+  border-color: var(--primary);
+}
+
+.config-field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.config-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.field-value {
+  font-size: 14px;
+  color: var(--primary-light);
+  font-weight: 600;
+}
+
+.config-hint {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.config-actions {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.action-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.delete-btn {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger);
+}
+
+/* ========== Animations ========== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* ========== Responsive / Desktop ========== */
+@media (min-width: 481px) {
+  .palette-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .node-palette,
+  .config-panel {
+    max-width: 440px;
+  }
+}
